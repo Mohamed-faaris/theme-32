@@ -8,6 +8,8 @@ import {
   ListItem,
   ListItemButton,
   ListItemText,
+  Box,
+  Link,
 } from "@mui/material";
 import { Button } from "@mui/material";
 import { Menu, X } from "lucide-react";
@@ -30,7 +32,7 @@ const Navigation = () => {
       <AppBar
         position="fixed"
         sx={{
-          backgroundColor: "rgba(255,255,255,0.95)",
+          backgroundColor: "white",
           backdropFilter: "blur(8px)",
           boxShadow: "none",
           borderBottom: "1px solid",
@@ -39,7 +41,7 @@ const Navigation = () => {
       >
         <Toolbar sx={{ justifyContent: "space-between" }}>
           {/* Logo */}
-          <div
+          <Box
             sx={{
               fontFamily: "Playfair Display, serif",
               fontWeight: "bold",
@@ -48,12 +50,18 @@ const Navigation = () => {
             }}
           >
             Dr. A. Velumani
-          </div>
+          </Box>
 
           {/* Desktop Navigation */}
-          <div sx={{ display: "flex", alignItems: "center", gap: "2rem" }}>
+          <Box
+            sx={{
+              display: { xs: "none", md: "flex" },
+              alignItems: "center",
+              gap: 4,
+            }}
+          >
             {navItems.map((item) => (
-              <a
+              <Link
                 key={item.label}
                 href={item.href}
                 sx={{
@@ -64,12 +72,12 @@ const Navigation = () => {
                 }}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <Button variant="contained" color="primary">
               Get in Touch
             </Button>
-          </div>
+          </Box>
 
           {/* Mobile Menu Button */}
           <IconButton

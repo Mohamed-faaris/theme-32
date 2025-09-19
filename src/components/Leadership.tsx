@@ -1,5 +1,13 @@
-import { Card, CardContent } from "@mui/material";
-import { Button } from "@mui/material";
+import {
+  Card,
+  CardContent,
+  Box,
+  Container,
+  Typography,
+  Grid,
+  Button,
+  Chip,
+} from "@mui/material";
 import { BookOpen, Mic, Video, Users } from "lucide-react";
 
 const Leadership = () => {
@@ -10,7 +18,7 @@ const Leadership = () => {
       description:
         "Thought-provoking articles on entrepreneurship, healthcare innovation, and leadership",
       count: "50+ Articles",
-      color: "bg-primary",
+      color: "primary.main",
     },
     {
       icon: Mic,
@@ -18,7 +26,7 @@ const Leadership = () => {
       description:
         "Sharing wisdom and experiences on leading business and entrepreneurship podcasts",
       count: "25+ Episodes",
-      color: "bg-secondary",
+      color: "secondary.main",
     },
     {
       icon: Video,
@@ -26,7 +34,7 @@ const Leadership = () => {
       description:
         "In-depth discussions on building sustainable businesses and social impact",
       count: "30+ Videos",
-      color: "bg-accent",
+      color: "warning.main",
     },
     {
       icon: Users,
@@ -34,7 +42,7 @@ const Leadership = () => {
       description:
         "Guiding the next generation of entrepreneurs through structured mentorship",
       count: "100+ Mentees",
-      color: "bg-primary",
+      color: "primary.main",
     },
   ];
 
@@ -48,119 +56,313 @@ const Leadership = () => {
   ];
 
   return (
-    <section id="leadership" className="py-20 bg-muted">
-      <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
+    <Box
+      id="leadership"
+      component="section"
+      sx={{
+        py: 10,
+        backgroundColor: "grey.50",
+        "@media (prefers-color-scheme: dark)": {
+          backgroundColor: "grey.900",
+        },
+      }}
+    >
+      <Container maxWidth="lg">
+        <Box sx={{ maxWidth: 1200, mx: "auto" }}>
           {/* Header */}
-          <div className="text-center mb-16 animate-fade-in-up">
-            <h2 className="text-4xl lg:text-5xl font-bold font-playfair text-foreground mb-6">
+          <Box
+            sx={{
+              textAlign: "center",
+              mb: 8,
+              animation: "fadeInUp 0.6s ease-out",
+            }}
+          >
+            <Typography
+              variant="h2"
+              sx={{
+                fontSize: { xs: "2.5rem", lg: "3rem" },
+                fontWeight: "bold",
+                fontFamily: "Playfair Display, serif",
+                color: "text.primary",
+                mb: 3,
+              }}
+            >
               Thought Leadership
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            </Typography>
+            <Typography
+              variant="h5"
+              sx={{
+                color: "text.secondary",
+                maxWidth: 800,
+                mx: "auto",
+                lineHeight: 1.6,
+              }}
+            >
               Sharing decades of entrepreneurial wisdom, scientific insights,
               and leadership experience to inspire and guide the next generation
               of innovators.
-            </p>
-          </div>
+            </Typography>
+          </Box>
 
           {/* Content Types */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+          <Grid container spacing={3} sx={{ mb: 8 }}>
             {content.map((item, index) => (
-              <Card
-                key={index}
-                className="hover-lift animate-scale-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <CardContent className="p-6 text-center">
-                  <div
-                    className={`w-16 h-16 ${item.color} rounded-lg flex items-center justify-center mx-auto mb-4`}
+              <Grid item xs={12} md={6} lg={3} key={index}>
+                <Card
+                  sx={{
+                    height: "100%",
+                    transition: "transform 0.3s ease, box-shadow 0.3s ease",
+                    animation: `scaleIn 0.6s ease-out ${index * 0.1}s both`,
+                    "&:hover": {
+                      transform: "translateY(-8px)",
+                      boxShadow: 4,
+                    },
+                  }}
+                >
+                  <CardContent
+                    sx={{
+                      p: 3,
+                      textAlign: "center",
+                      height: "100%",
+                      display: "flex",
+                      flexDirection: "column",
+                    }}
                   >
-                    <item.icon className="w-8 h-8 text-white" />
-                  </div>
-                  <h3 className="font-bold text-foreground mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
-                    {item.description}
-                  </p>
-                  <div className="text-primary font-semibold text-sm">
-                    {item.count}
-                  </div>
-                </CardContent>
-              </Card>
+                    <Box
+                      sx={{
+                        width: 64,
+                        height: 64,
+                        backgroundColor: item.color,
+                        borderRadius: 2,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        mx: "auto",
+                        mb: 2,
+                      }}
+                    >
+                      <item.icon size={32} style={{ color: "white" }} />
+                    </Box>
+                    <Typography
+                      variant="h6"
+                      sx={{ fontWeight: "bold", color: "text.primary", mb: 1 }}
+                    >
+                      {item.title}
+                    </Typography>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        color: "text.secondary",
+                        mb: 2,
+                        lineHeight: 1.5,
+                        flexGrow: 1,
+                      }}
+                    >
+                      {item.description}
+                    </Typography>
+                    <Typography
+                      variant="body2"
+                      sx={{ color: "primary.main", fontWeight: "bold" }}
+                    >
+                      {item.count}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              </Grid>
             ))}
-          </div>
+          </Grid>
 
           {/* Featured Content */}
-          <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
-            <div className="space-y-6 animate-fade-in-up">
-              <h3 className="text-3xl font-bold font-playfair text-foreground">
-                Key Speaking Topics
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Dr. Velumani's speaking engagements cover a wide range of topics
-                that blend scientific rigor with entrepreneurial wisdom,
-                offering audiences practical insights from his remarkable
-                journey.
-              </p>
-              <div className="space-y-3">
-                {topics.map((topic, index) => (
-                  <div key={index} className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-primary rounded-full"></div>
-                    <span className="text-foreground font-medium">{topic}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <Grid container spacing={6} sx={{ mb: 8, alignItems: "center" }}>
+            <Grid item xs={12} lg={6}>
+              <Box sx={{ animation: "fadeInUp 0.6s ease-out" }}>
+                <Typography
+                  variant="h3"
+                  sx={{
+                    fontWeight: "bold",
+                    fontFamily: "Playfair Display, serif",
+                    color: "text.primary",
+                    mb: 3,
+                  }}
+                >
+                  Key Speaking Topics
+                </Typography>
+                <Typography
+                  variant="body1"
+                  sx={{ color: "text.secondary", lineHeight: 1.6, mb: 3 }}
+                >
+                  Dr. Velumani's speaking engagements cover a wide range of
+                  topics that blend scientific rigor with entrepreneurial
+                  wisdom, offering audiences practical insights from his
+                  remarkable journey.
+                </Typography>
+                <Box
+                  sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}
+                >
+                  {topics.map((topic, index) => (
+                    <Box
+                      key={index}
+                      sx={{ display: "flex", alignItems: "center", gap: 1.5 }}
+                    >
+                      <Box
+                        sx={{
+                          width: 8,
+                          height: 8,
+                          backgroundColor: "primary.main",
+                          borderRadius: "50%",
+                          flexShrink: 0,
+                        }}
+                      />
+                      <Typography
+                        variant="body1"
+                        sx={{ color: "text.primary", fontWeight: "medium" }}
+                      >
+                        {topic}
+                      </Typography>
+                    </Box>
+                  ))}
+                </Box>
+              </Box>
+            </Grid>
 
-            <Card className="bg-gradient-to-br from-primary to-secondary text-white hover-lift animate-scale-in">
-              <CardContent className="p-8">
-                <h4 className="text-2xl font-bold font-playfair mb-4">
-                  Latest Insights
-                </h4>
-                <blockquote className="text-lg text-white/90 mb-6 italic">
-                  "Innovation is not just about creating something new; it's
-                  about creating something that makes a meaningful difference in
-                  people's lives."
-                </blockquote>
-                <div className="space-y-4">
-                  <div className="bg-white/10 rounded-lg p-4">
-                    <h5 className="font-semibold mb-2">Recent Article</h5>
-                    <p className="text-sm text-white/80">
-                      "Building Healthcare Accessibility: Lessons from Three
-                      Decades of Innovation"
-                    </p>
-                  </div>
-                  <Button variant="contained" color="secondary" fullWidth>
-                    Read Latest Article
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+            <Grid item xs={12} lg={6}>
+              <Card
+                sx={{
+                  background:
+                    "linear-gradient(135deg, #1976d2 0%, #388e3c 100%)",
+                  color: "white",
+                  transition: "transform 0.3s ease, box-shadow 0.3s ease",
+                  animation: "scaleIn 0.6s ease-out 0.2s both",
+                  "&:hover": {
+                    transform: "translateY(-8px)",
+                    boxShadow: 4,
+                  },
+                }}
+              >
+                <CardContent sx={{ p: 4 }}>
+                  <Typography
+                    variant="h4"
+                    sx={{
+                      fontWeight: "bold",
+                      fontFamily: "Playfair Display, serif",
+                      mb: 2,
+                    }}
+                  >
+                    Latest Insights
+                  </Typography>
+                  <Typography
+                    component="blockquote"
+                    sx={{
+                      fontSize: "1.125rem",
+                      color: "rgba(255, 255, 255, 0.9)",
+                      mb: 3,
+                      fontStyle: "italic",
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    "Innovation is not just about creating something new; it's
+                    about creating something that makes a meaningful difference
+                    in people's lives."
+                  </Typography>
+                  <Box
+                    sx={{ display: "flex", flexDirection: "column", gap: 2 }}
+                  >
+                    <Box
+                      sx={{
+                        backgroundColor: "rgba(255, 255, 255, 0.1)",
+                        borderRadius: 2,
+                        p: 2,
+                      }}
+                    >
+                      <Typography
+                        variant="h6"
+                        sx={{ fontWeight: "bold", mb: 1 }}
+                      >
+                        Recent Article
+                      </Typography>
+                      <Typography
+                        variant="body2"
+                        sx={{ color: "rgba(255, 255, 255, 0.8)" }}
+                      >
+                        "Building Healthcare Accessibility: Lessons from Three
+                        Decades of Innovation"
+                      </Typography>
+                    </Box>
+                    <Button
+                      variant="contained"
+                      sx={{
+                        backgroundColor: "secondary.main",
+                        "&:hover": {
+                          backgroundColor: "secondary.dark",
+                        },
+                      }}
+                      fullWidth
+                    >
+                      Read Latest Article
+                    </Button>
+                  </Box>
+                </CardContent>
+              </Card>
+            </Grid>
+          </Grid>
 
           {/* Call to Action */}
-          <Card className="bg-background border-2 border-primary hover-lift">
-            <CardContent className="p-8 text-center">
-              <h3 className="text-2xl font-bold font-playfair text-foreground mb-4">
+          <Card
+            sx={{
+              backgroundColor: "background.paper",
+              border: 2,
+              borderColor: "primary.main",
+              transition: "transform 0.3s ease, box-shadow 0.3s ease",
+              "&:hover": {
+                transform: "translateY(-8px)",
+                boxShadow: 4,
+              },
+            }}
+          >
+            <CardContent sx={{ p: 4, textAlign: "center" }}>
+              <Typography
+                variant="h4"
+                sx={{
+                  fontWeight: "bold",
+                  fontFamily: "Playfair Display, serif",
+                  color: "text.primary",
+                  mb: 2,
+                }}
+              >
                 Request Content or Collaboration
-              </h3>
-              <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
+              </Typography>
+              <Typography
+                variant="body1"
+                sx={{
+                  color: "text.secondary",
+                  mb: 3,
+                  maxWidth: 600,
+                  mx: "auto",
+                  lineHeight: 1.6,
+                }}
+              >
                 Interested in featuring Dr. Velumani's insights in your
                 publication, podcast, or event? Let's discuss how his
                 experiences can add value to your audience.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              </Typography>
+              <Box
+                sx={{
+                  display: "flex",
+                  flexDirection: { xs: "column", sm: "row" },
+                  gap: 2,
+                  justifyContent: "center",
+                }}
+              >
                 <Button variant="contained" color="primary">
                   Request Interview
                 </Button>
                 <Button variant="outlined">Media Kit</Button>
-              </div>
+              </Box>
             </CardContent>
           </Card>
-        </div>
-      </div>
-    </section>
+        </Box>
+      </Container>
+    </Box>
   );
 };
 

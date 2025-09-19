@@ -1,5 +1,5 @@
-import { Card, CardContent } from "@mui/material";
-import { Chip } from "@mui/material";
+import { Card, CardContent, Chip } from "@mui/material";
+import { Box, Container, Typography, Grid } from "@mui/material";
 
 const Timeline = () => {
   const milestones = [
@@ -9,7 +9,7 @@ const Timeline = () => {
       description:
         "Born in a small village in Tamil Nadu, India, to a family of modest means",
       category: "Early Life",
-      color: "bg-muted",
+      color: "primary",
     },
     {
       year: "1979",
@@ -17,7 +17,7 @@ const Timeline = () => {
       description:
         "Completed PhD in Biochemistry, establishing strong scientific credentials",
       category: "Education",
-      color: "bg-primary",
+      color: "primary",
     },
     {
       year: "1979-1994",
@@ -25,7 +25,7 @@ const Timeline = () => {
       description:
         "15 years of pioneering research at Bhabha Atomic Research Centre in nuclear medicine",
       category: "Research",
-      color: "bg-secondary",
+      color: "secondary",
     },
     {
       year: "1996",
@@ -33,7 +33,7 @@ const Timeline = () => {
       description:
         "Founded Thyrocare Technologies with ₹1 lakh, starting the healthcare revolution",
       category: "Entrepreneurship",
-      color: "bg-accent",
+      color: "warning",
     },
     {
       year: "2000-2010",
@@ -41,7 +41,7 @@ const Timeline = () => {
       description:
         "Built nationwide network of diagnostic centers, making healthcare accessible",
       category: "Growth",
-      color: "bg-primary",
+      color: "primary",
     },
     {
       year: "2016",
@@ -49,7 +49,7 @@ const Timeline = () => {
       description:
         "Thyrocare went public, achieving remarkable valuation and market recognition",
       category: "Milestone",
-      color: "bg-secondary",
+      color: "secondary",
     },
     {
       year: "2021",
@@ -57,7 +57,7 @@ const Timeline = () => {
       description:
         "PharmEasy acquired majority stake, valuing company at ₹8,000+ crores",
       category: "Achievement",
-      color: "bg-accent",
+      color: "warning",
     },
     {
       year: "Present",
@@ -65,93 +65,228 @@ const Timeline = () => {
       description:
         "Actively mentoring entrepreneurs and sharing wisdom through speaking engagements",
       category: "Leadership",
-      color: "bg-primary",
+      color: "primary",
     },
   ];
 
   return (
-    <section id="journey" className="py-20 bg-background">
-      <div className="container mx-auto px-6">
-        <div className="max-w-4xl mx-auto">
+    <Box
+      component="section"
+      id="journey"
+      sx={{ py: 10, bgcolor: "background.paper" }}
+    >
+      <Container maxWidth="lg">
+        <Box sx={{ maxWidth: 1024, mx: "auto" }}>
           {/* Header */}
-          <div className="text-center mb-16 animate-fade-in-up">
-            <h2 className="text-4xl lg:text-5xl font-bold font-playfair text-foreground mb-6">
+          <Box
+            sx={{
+              textAlign: "center",
+              mb: 8,
+              animation: "fadeInUp 0.8s ease-out",
+            }}
+          >
+            <Typography
+              variant="h2"
+              sx={{
+                fontSize: { xs: "2.5rem", lg: "3rem" },
+                fontWeight: "bold",
+                fontFamily: "Playfair Display, serif",
+                color: "text.primary",
+                mb: 3,
+              }}
+            >
               Entrepreneurial Journey
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            </Typography>
+            <Typography
+              variant="h5"
+              sx={{
+                color: "text.secondary",
+                maxWidth: 768,
+                mx: "auto",
+                lineHeight: 1.6,
+              }}
+            >
               A timeline of transformation from a small-town scientist to a
               healthcare visionary, building one of India's most successful
               diagnostic companies.
-            </p>
-          </div>
+            </Typography>
+          </Box>
 
           {/* Timeline */}
-          <div className="relative">
+          <Box sx={{ position: "relative" }}>
             {/* Timeline Line */}
-            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-secondary to-accent"></div>
+            <Box
+              sx={{
+                position: "absolute",
+                left: 32,
+                top: 0,
+                bottom: 0,
+                width: 2,
+                background:
+                  "linear-gradient(to bottom, hsl(210, 92%, 45%) 0%, hsl(145, 63%, 42%) 50%, hsl(43, 84%, 55%) 100%)",
+              }}
+            />
 
             {/* Timeline Items */}
-            <div className="space-y-8">
+            <Box sx={{ display: "flex", flexDirection: "column", gap: 4 }}>
               {milestones.map((milestone, index) => (
-                <div
+                <Box
                   key={index}
-                  className="relative timeline-item animate-slide-in-right"
-                  style={{ animationDelay: `${index * 0.1}s` }}
+                  sx={{
+                    position: "relative",
+                    pl: 8,
+                    animation: "slideInRight 0.8s ease-out forwards",
+                    animationDelay: `${index * 0.1}s`,
+                    opacity: 0,
+                  }}
                 >
-                  <div className="timeline-dot"></div>
+                  {/* Timeline Dot */}
+                  <Box
+                    sx={{
+                      position: "absolute",
+                      left: 24,
+                      top: 16,
+                      width: 14,
+                      height: 14,
+                      borderRadius: "50%",
+                      bgcolor: `${milestone.color}.main`,
+                      border: 2,
+                      borderColor: "background.paper",
+                      boxShadow: 2,
+                    }}
+                  />
 
-                  <Card className="ml-8 hover-lift">
-                    <CardContent className="p-6">
-                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
-                        <div className="flex items-center gap-3 mb-2 sm:mb-0">
-                          <span className="text-2xl font-bold font-playfair text-primary">
+                  <Card
+                    sx={{
+                      ml: 4,
+                      transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+                      "&:hover": {
+                        transform: "translateY(-8px)",
+                        boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)",
+                      },
+                    }}
+                  >
+                    <CardContent sx={{ p: 3 }}>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          flexDirection: { xs: "column", sm: "row" },
+                          alignItems: { sm: "center" },
+                          justifyContent: "space-between",
+                          mb: 2,
+                          gap: 1,
+                        }}
+                      >
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 1.5,
+                          }}
+                        >
+                          <Typography
+                            variant="h4"
+                            sx={{
+                              fontWeight: "bold",
+                              fontFamily: "Playfair Display, serif",
+                              color: "primary.main",
+                            }}
+                          >
                             {milestone.year}
-                          </span>
+                          </Typography>
                           <Chip
                             label={milestone.category}
                             variant="outlined"
                             size="small"
+                            color={milestone.color as any}
                           />
-                        </div>
-                      </div>
+                        </Box>
+                      </Box>
 
-                      <h3 className="text-xl font-bold font-playfair text-foreground mb-3">
+                      <Typography
+                        variant="h6"
+                        sx={{
+                          fontWeight: "bold",
+                          fontFamily: "Playfair Display, serif",
+                          color: "text.primary",
+                          mb: 1.5,
+                        }}
+                      >
                         {milestone.title}
-                      </h3>
+                      </Typography>
 
-                      <p className="text-muted-foreground leading-relaxed">
+                      <Typography
+                        variant="body1"
+                        sx={{
+                          color: "text.secondary",
+                          lineHeight: 1.6,
+                        }}
+                      >
                         {milestone.description}
-                      </p>
+                      </Typography>
                     </CardContent>
                   </Card>
-                </div>
+                </Box>
               ))}
-            </div>
-          </div>
+            </Box>
+          </Box>
 
           {/* Call to Action */}
-          <div className="text-center mt-16">
-            <Card className="bg-gradient-to-r from-primary to-secondary text-white hover-lift">
-              <CardContent className="p-8">
-                <h3 className="text-2xl font-bold font-playfair mb-4">
+          <Box sx={{ textAlign: "center", mt: 8 }}>
+            <Card
+              sx={{
+                background:
+                  "linear-gradient(135deg, hsl(210, 92%, 45%) 0%, hsl(145, 63%, 42%) 100%)",
+                color: "white",
+                transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+                "&:hover": {
+                  transform: "translateY(-8px)",
+                  boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)",
+                },
+              }}
+            >
+              <CardContent sx={{ p: 4 }}>
+                <Typography
+                  variant="h5"
+                  sx={{
+                    fontWeight: "bold",
+                    fontFamily: "Playfair Display, serif",
+                    mb: 2,
+                  }}
+                >
                   The Journey Continues
-                </h3>
-                <p className="text-lg text-white/90 mb-6 max-w-2xl mx-auto">
+                </Typography>
+                <Typography
+                  variant="h6"
+                  sx={{
+                    color: "rgba(255, 255, 255, 0.9)",
+                    mb: 3,
+                    maxWidth: 512,
+                    mx: "auto",
+                    lineHeight: 1.6,
+                  }}
+                >
                   From startup struggles to IPO success, every milestone
                   represents countless lives impacted and a healthcare system
                   transformed.
-                </p>
+                </Typography>
                 <Chip
                   label="30+ Years of Innovation"
                   color="secondary"
-                  sx={{ fontSize: "1.125rem", px: 3, py: 1 }}
+                  sx={{
+                    fontSize: "1.125rem",
+                    px: 3,
+                    py: 1,
+                    bgcolor: "secondary.main",
+                    color: "secondary.contrastText",
+                  }}
                 />
               </CardContent>
             </Card>
-          </div>
-        </div>
-      </div>
-    </section>
+          </Box>
+        </Box>
+      </Container>
+    </Box>
   );
 };
 

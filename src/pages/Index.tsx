@@ -5,20 +5,21 @@ import Timeline from "@/components/Timeline";
 import Leadership from "@/components/Leadership";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { Box } from "@mui/material";
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
+    <Box sx={{ minHeight: "100vh" }}>
       <Navigation />
-      <main>
+      <Box component="main">
         <Hero />
         <About />
         <Timeline />
         <Leadership />
         <Contact />
-      </main>
+      </Box>
       <Footer />
-    </div>
+    </Box>
   );
 };
 

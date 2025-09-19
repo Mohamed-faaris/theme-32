@@ -1,23 +1,51 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { Box, Typography, Link } from "@mui/material";
 
 const NotFound = () => {
   const location = useLocation();
 
   useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
+    console.error(
+      "404 Error: User attempted to access non-existent route:",
+      location.pathname
+    );
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-gray-600">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 underline hover:text-blue-700">
+    <Box
+      sx={{
+        display: "flex",
+        minHeight: "100vh",
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "grey.100",
+        "@media (prefers-color-scheme: dark)": {
+          backgroundColor: "grey.900",
+        },
+      }}
+    >
+      <Box sx={{ textAlign: "center" }}>
+        <Typography variant="h1" sx={{ mb: 2, fontWeight: "bold" }}>
+          404
+        </Typography>
+        <Typography variant="h4" sx={{ mb: 2, color: "text.secondary" }}>
+          Oops! Page not found
+        </Typography>
+        <Link
+          href="/"
+          sx={{
+            color: "primary.main",
+            textDecoration: "underline",
+            "&:hover": {
+              color: "primary.dark",
+            },
+          }}
+        >
           Return to Home
-        </a>
-      </div>
-    </div>
+        </Link>
+      </Box>
+    </Box>
   );
 };
 
