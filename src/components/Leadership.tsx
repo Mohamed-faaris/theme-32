@@ -62,9 +62,7 @@ const Leadership = () => {
       sx={{
         py: 10,
         backgroundColor: "grey.50",
-        "@media (prefers-color-scheme: dark)": {
-          backgroundColor: "grey.900",
-        },
+       
       }}
     >
       <Container maxWidth="lg">
