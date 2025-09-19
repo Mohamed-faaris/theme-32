@@ -14,7 +14,7 @@ import { Button } from "@mui/material";
 import { Mail, Phone, MapPin, Calendar, Linkedin, Twitter } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
-const Contact = () => {
+const Theme24Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -23,7 +23,7 @@ const Contact = () => {
   });
   const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     // Simulate form submission
     toast({
@@ -33,9 +33,7 @@ const Contact = () => {
     setFormData({ name: "", email: "", subject: "", message: "" });
   };
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  const handleChange = (e) => {
     setFormData((prev) => ({
       ...prev,
       [e.target.name]: e.target.value,
@@ -394,4 +392,4 @@ const Contact = () => {
   );
 };
 
-export default Contact;
+export default Theme24Contact;

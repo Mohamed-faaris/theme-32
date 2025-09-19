@@ -10,7 +10,7 @@ import {
 } from "@mui/material";
 import { BookOpen, Mic, Video, Users } from "lucide-react";
 
-const Leadership = () => {
+const Theme24Leadership = () => {
   const content = [
     {
       icon: BookOpen,
@@ -62,7 +62,6 @@ const Leadership = () => {
       sx={{
         py: 10,
         backgroundColor: "grey.50",
-       
       }}
     >
       <Container maxWidth="lg">
@@ -364,4 +363,4 @@ const Leadership = () => {
   );
 };
 
-export default Leadership;
+export default Theme24Leadership;

@@ -14,7 +14,7 @@ import {
 import { Button } from "@mui/material";
 import { Menu, X } from "lucide-react";
 
-const Navigation = () => {
+const Theme24NavBar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
@@ -124,4 +124,4 @@ const Navigation = () => {
   );
 };
 
-export default Navigation;
+export default Theme24NavBar;

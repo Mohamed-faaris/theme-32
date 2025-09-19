@@ -1,7 +1,7 @@
 import { Card, CardContent, Chip } from "@mui/material";
 import { Box, Container, Typography, Grid } from "@mui/material";
 
-const Timeline = () => {
+const Theme24Timeline = () => {
   const milestones = [
     {
       year: "1955",
@@ -198,7 +198,7 @@ const Timeline = () => {
                             label={milestone.category}
                             variant="outlined"
                             size="small"
-                            color={milestone.color as any}
+                            color={milestone.color}
                           />
                         </Box>
                       </Box>
@@ -290,4 +290,4 @@ const Timeline = () => {
   );
 };
 
-export default Timeline;
+export default Theme24Timeline;

@@ -2,7 +2,7 @@ import { Card, CardContent } from "@mui/material";
 import { Box, Container, Typography, Grid } from "@mui/material";
 import { Microscope, Rocket, Heart, Trophy } from "lucide-react";
 
-const About = () => {
+const Theme24About = () => {
   const highlights = [
     {
       icon: Microscope,
@@ -219,4 +219,4 @@ const About = () => {
   );
 };
 
-export default About;
+export default Theme24About;

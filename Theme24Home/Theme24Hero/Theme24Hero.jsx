@@ -4,7 +4,7 @@ import { ArrowRight, Award, Users, TrendingUp } from "lucide-react";
 import heroPortrait from "@/assets/hero-portrait.jpg";
 import heroBg from "@/assets/hero-bg.jpg";
 
-const Hero = () => {
+const Theme24Hero = () => {
   return (
     <Box
       component="section"
@@ -302,4 +302,4 @@ const Hero = () => {
   );
 };
 
-export default Hero;
+export default Theme24Hero;
