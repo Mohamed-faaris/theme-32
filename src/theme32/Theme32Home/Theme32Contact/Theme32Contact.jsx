@@ -14,7 +14,7 @@ import { Button } from "@mui/material";
 import { Mail, Phone, MapPin, Calendar, Linkedin, Twitter } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
-const Theme24Contact = () => {
+const Theme32Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -392,4 +392,4 @@ const Theme24Contact = () => {
   );
 };
 
-export default Theme24Contact;
+export default Theme32Contact;

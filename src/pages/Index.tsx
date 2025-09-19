@@ -1,24 +1,24 @@
-import Theme24NavBar from "../../Theme24NavBar";
-import Theme24Hero from "../../Theme24Home/Theme24Hero";
-import Theme24About from "../../Theme24Home/Theme24About";
-import Theme24Timeline from "../../Theme24Home/Theme24Timeline";
-import Theme24Leadership from "../../Theme24Home/Theme24Leadership";
-import Theme24Contact from "../../Theme24Home/Theme24Contact";
-import Theme24Footer from "../../Theme24Footer";
+import Theme32NavBar from "../theme32/Theme32NavBar";
+import Theme32Hero from "../theme32/Theme32Home/Theme32Hero";
+import Theme32About from "../theme32/Theme32Home/Theme32About";
+import Theme32Timeline from "../theme32/Theme32Home/Theme32Timeline";
+import Theme32Leadership from "../theme32/Theme32Home/Theme32Leadership";
+import Theme32Contact from "../theme32/Theme32Home/Theme32Contact";
+import Theme32Footer from "../theme32/Theme32Footer";
 import { Box } from "@mui/material";
 
 const Index = () => {
   return (
     <Box sx={{ minHeight: "100vh" }}>
-      <Theme24NavBar />
+      <Theme32NavBar />
       <Box component="main">
-        <Theme24Hero />
-        <Theme24About />
-        <Theme24Timeline />
-        <Theme24Leadership />
-        <Theme24Contact />
+        <Theme32Hero />
+        <Theme32About />
+        <Theme32Timeline />
+        <Theme32Leadership />
+        <Theme32Contact />
       </Box>
-      <Theme24Footer />
+      <Theme32Footer />
     </Box>
   );
 };

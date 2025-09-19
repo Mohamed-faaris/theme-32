@@ -10,7 +10,7 @@ import {
 } from "@mui/material";
 import { BookOpen, Mic, Video, Users } from "lucide-react";
 
-const Theme24Leadership = () => {
+const Theme32Leadership = () => {
   const content = [
     {
       icon: BookOpen,
@@ -363,4 +363,4 @@ const Theme24Leadership = () => {
   );
 };
 
-export default Theme24Leadership;
+export default Theme32Leadership;

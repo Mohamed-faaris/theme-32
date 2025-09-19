@@ -22,7 +22,7 @@ import {
   LegalLink,
 } from "./styles";
 
-const Theme24Footer = () => {
+const Theme32Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const footerLinks = {
@@ -127,4 +127,4 @@ const Theme24Footer = () => {
   );
 };
 
-export default Theme24Footer;
+export default Theme32Footer;
