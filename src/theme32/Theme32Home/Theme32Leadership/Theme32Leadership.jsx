@@ -18,7 +18,7 @@ const Theme32Leadership = () => {
       description:
         "Thought-provoking articles on entrepreneurship, healthcare innovation, and leadership",
       count: "50+ Articles",
-      color: "primary.main",
+      color: "#dc004e",
     },
     {
       icon: Mic,
@@ -26,7 +26,7 @@ const Theme32Leadership = () => {
       description:
         "Sharing wisdom and experiences on leading business and entrepreneurship podcasts",
       count: "25+ Episodes",
-      color: "secondary.main",
+      color: "#0a2f54",
     },
     {
       icon: Video,
@@ -34,7 +34,7 @@ const Theme32Leadership = () => {
       description:
         "In-depth discussions on building sustainable businesses and social impact",
       count: "30+ Videos",
-      color: "warning.main",
+      color: "#1976d2",
     },
     {
       icon: Users,
@@ -42,7 +42,7 @@ const Theme32Leadership = () => {
       description:
         "Guiding the next generation of entrepreneurs through structured mentorship",
       count: "100+ Mentees",
-      color: "primary.main",
+      color: "#dc004e",
     },
   ];
 
@@ -102,71 +102,73 @@ const Theme32Leadership = () => {
           </Box>
 
           {/* Content Types */}
-          <Grid container spacing={3} sx={{ mb: 8 }}>
-            {content.map((item, index) => (
-              <Grid item xs={12} md={6} lg={3} key={index}>
-                <Card
-                  sx={{
-                    height: "100%",
-                    transition: "transform 0.3s ease, box-shadow 0.3s ease",
-                    animation: `scaleIn 0.6s ease-out ${index * 0.1}s both`,
-                    "&:hover": {
-                      transform: "translateY(-8px)",
-                      boxShadow: 4,
-                    },
-                  }}
+          <Grid item xs={12} lg={6}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
+              {content.map((highlight, index) => (
+                <div
+                  key={index}
+                  style={{ flex: "1 1 calc(50% - 8px)", minWidth: "200px" }}
                 >
-                  <CardContent
-                    sx={{
-                      p: 3,
+                  <div
+                    style={{
+                      borderRadius: "8px",
+                      boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+                      padding: "24px",
                       textAlign: "center",
-                      height: "100%",
-                      display: "flex",
-                      flexDirection: "column",
+                      transition: "transform 0.3s ease",
+                      cursor: "pointer",
                     }}
+                    onMouseEnter={(e) =>
+                      (e.currentTarget.style.transform = "translateY(-4px)")
+                    }
+                    onMouseLeave={(e) =>
+                      (e.currentTarget.style.transform = "translateY(0)")
+                    }
                   >
-                    <Box
-                      sx={{
-                        width: 64,
-                        height: 64,
-                        backgroundColor: item.color,
-                        borderRadius: 2,
+                    <div
+                      style={{
+                        width: "64px",
+                        height: "64px",
+                        borderRadius: "8px",
+                        backgroundColor: highlight.color,
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        mx: "auto",
-                        mb: 2,
+                        margin: "0 auto 16px",
                       }}
                     >
-                      <item.icon size={32} style={{ color: "white" }} />
-                    </Box>
-                    <Typography
-                      variant="h6"
-                      sx={{ fontWeight: "bold", color: "text.primary", mb: 1 }}
-                    >
-                      {item.title}
-                    </Typography>
-                    <Typography
-                      variant="body2"
-                      sx={{
-                        color: "text.secondary",
-                        mb: 2,
-                        lineHeight: 1.5,
-                        flexGrow: 1,
+                      <highlight.icon
+                        style={{
+                          width: "32px",
+                          height: "32px",
+                          color: "white",
+                        }}
+                      />
+                    </div>
+                    <h6
+                      style={{
+                        fontWeight: "600",
+                        color: "#000",
+                        margin: "0 0 8px",
+                        fontSize: "1.25rem",
                       }}
                     >
-                      {item.description}
-                    </Typography>
-                    <Typography
-                      variant="body2"
-                      sx={{ color: "primary.main", fontWeight: "bold" }}
+                      {highlight.title}
+                    </h6>
+                    <p
+                      style={{
+                        color: "#666",
+                        lineHeight: "1.6",
+                        margin: "0",
+                        fontSize: "0.875rem",
+                      }}
                     >
-                      {item.count}
-                    </Typography>
-                  </CardContent>
-                </Card>
-              </Grid>
-            ))}
+                      {highlight.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </Grid>
 
           {/* Featured Content */}
@@ -222,85 +224,78 @@ const Theme32Leadership = () => {
               </Box>
             </Grid>
 
-            <Grid item xs={12} lg={6}>
-              <Card
-                sx={{
-                  background:
-                    "linear-gradient(135deg, #1976d2 0%, #388e3c 100%)",
-                  color: "white",
-                  transition: "transform 0.3s ease, box-shadow 0.3s ease",
-                  animation: "scaleIn 0.6s ease-out 0.2s both",
-                  "&:hover": {
-                    transform: "translateY(-8px)",
-                    boxShadow: 4,
-                  },
-                }}
-              >
-                <CardContent sx={{ p: 4 }}>
-                  <Typography
-                    variant="h4"
-                    sx={{
-                      fontWeight: "bold",
-                      fontFamily: "Playfair Display, serif",
-                      mb: 2,
-                    }}
-                  >
-                    Latest Insights
-                  </Typography>
-                  <Typography
-                    component="blockquote"
-                    sx={{
-                      fontSize: "1.125rem",
-                      color: "rgba(255, 255, 255, 0.9)",
-                      mb: 3,
-                      fontStyle: "italic",
-                      lineHeight: 1.6,
-                    }}
-                  >
-                    "Innovation is not just about creating something new; it's
-                    about creating something that makes a meaningful difference
-                    in people's lives."
-                  </Typography>
+            <Card
+              sx={{
+                background: "linear-gradient(135deg, #1976d2 0%, #388e3c 100%)",
+                color: "white",
+                transition: "transform 0.3s ease, box-shadow 0.3s ease",
+                animation: "scaleIn 0.6s ease-out 0.2s both",
+                width: "100%",
+                "&:hover": {
+                  transform: "translateY(-8px)",
+                  boxShadow: 4,
+                },
+              }}
+            >
+              <CardContent sx={{ p: 4 }}>
+                <Typography
+                  variant="h4"
+                  sx={{
+                    fontWeight: "bold",
+                    fontFamily: "Playfair Display, serif",
+                    mb: 2,
+                  }}
+                >
+                  Latest Insights
+                </Typography>
+                <Typography
+                  component="blockquote"
+                  sx={{
+                    fontSize: "1.125rem",
+                    color: "rgba(255, 255, 255, 0.9)",
+                    mb: 3,
+                    fontStyle: "italic",
+                    lineHeight: 1.6,
+                  }}
+                >
+                  "Innovation is not just about creating something new; it's
+                  about creating something that makes a meaningful difference in
+                  people's lives."
+                </Typography>
+                <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
                   <Box
-                    sx={{ display: "flex", flexDirection: "column", gap: 2 }}
+                    sx={{
+                      backgroundColor: "rgba(255, 255, 255, 0.1)",
+                      borderRadius: 2,
+                      p: 2,
+                    }}
                   >
-                    <Box
-                      sx={{
-                        backgroundColor: "rgba(255, 255, 255, 0.1)",
-                        borderRadius: 2,
-                        p: 2,
-                      }}
+                    <Typography variant="h6" sx={{ fontWeight: "bold", mb: 1 }}>
+                      Recent Article
+                    </Typography>
+                    <Typography
+                      variant="body2"
+                      sx={{ color: "rgba(255, 255, 255, 0.8)" }}
                     >
-                      <Typography
-                        variant="h6"
-                        sx={{ fontWeight: "bold", mb: 1 }}
-                      >
-                        Recent Article
-                      </Typography>
-                      <Typography
-                        variant="body2"
-                        sx={{ color: "rgba(255, 255, 255, 0.8)" }}
-                      >
-                        "Building Healthcare Accessibility: Lessons from Three
-                        Decades of Innovation"
-                      </Typography>
-                    </Box>
-                    <Button
-                      variant="contained"
-                      sx={{
-                        backgroundColor: "secondary.main",
-                        "&:hover": {
-                          backgroundColor: "secondary.dark",
-                        },
-                      }}
-                      fullWidth
-                    >
-                      Read Latest Article
-                    </Button>
+                      "Building Healthcare Accessibility: Lessons from Three
+                      Decades of Innovation"
+                    </Typography>
                   </Box>
-                </CardContent>
-              </Card>
-            </Grid>
+                  <Button
+                    variant="contained"
+                    sx={{
+                      backgroundColor: "secondary.main",
+                      "&:hover": {
+                        backgroundColor: "secondary.dark",
+                      },
+                    }}
+                    fullWidth
+                  >
+                    Read Latest Article
+                  </Button>
+                </Box>
+              </CardContent>
+            </Card>
           </Grid>
 
           {/* Call to Action */}

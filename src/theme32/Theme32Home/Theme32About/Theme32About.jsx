@@ -116,61 +116,77 @@ const Theme32About = () => {
             </Grid>
 
             <Grid item xs={12} lg={6}>
-              <Grid container spacing={2}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
                 {highlights.map((highlight, index) => (
-                  <Grid item xs={6} key={index}>
-                    <Card
-                      sx={{
-                        "&:hover": {
-                          transform: "translateY(-4px)",
-                          transition: "transform 0.3s ease",
-                        },
+                  <div
+                    key={index}
+                    style={{ flex: "1 1 calc(50% - 8px)", minWidth: "200px" }}
+                  >
+                    <div
+                      style={{
+                        borderRadius: "8px",
+                        boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+                        padding: "24px",
+                        textAlign: "center",
+                        transition: "transform 0.3s ease",
+                        cursor: "pointer",
                       }}
+                      onMouseEnter={(e) =>
+                        (e.currentTarget.style.transform = "translateY(-4px)")
+                      }
+                      onMouseLeave={(e) =>
+                        (e.currentTarget.style.transform = "translateY(0)")
+                      }
                     >
-                      <CardContent sx={{ p: 3, textAlign: "center" }}>
-                        <Box
-                          sx={{
-                            width: 64,
-                            height: 64,
-                            borderRadius: 2,
-                            bgcolor:
-                              highlight.color === "bg-primary"
-                                ? "primary.main"
-                                : highlight.color === "bg-secondary"
-                                ? "secondary.main"
-                                : "warning.main",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            mx: "auto",
-                            mb: 2,
+                      <div
+                        style={{
+                          width: "64px",
+                          height: "64px",
+                          borderRadius: "8px",
+                          backgroundColor:
+                            highlight.color === "bg-primary"
+                              ? "#1976d2"
+                              : highlight.color === "bg-secondary"
+                              ? "#dc004e"
+                              : "#ff9800",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          margin: "0 auto 16px",
+                        }}
+                      >
+                        <highlight.icon
+                          style={{
+                            width: "32px",
+                            height: "32px",
+                            color: "white",
                           }}
-                        >
-                          <highlight.icon
-                            sx={{ width: 32, height: 32, color: "white" }}
-                          />
-                        </Box>
-                        <Typography
-                          variant="h6"
-                          sx={{
-                            fontWeight: "semibold",
-                            color: "text.primary",
-                            mb: 1,
-                          }}
-                        >
-                          {highlight.title}
-                        </Typography>
-                        <Typography
-                          variant="body2"
-                          sx={{ color: "text.secondary", lineHeight: 1.6 }}
-                        >
-                          {highlight.description}
-                        </Typography>
-                      </CardContent>
-                    </Card>
-                  </Grid>
+                        />
+                      </div>
+                      <h6
+                        style={{
+                          fontWeight: "600",
+                          color: "#000",
+                          margin: "0 0 8px",
+                          fontSize: "1.25rem",
+                        }}
+                      >
+                        {highlight.title}
+                      </h6>
+                      <p
+                        style={{
+                          color: "#666",
+                          lineHeight: "1.6",
+                          margin: "0",
+                          fontSize: "0.875rem",
+                        }}
+                      >
+                        {highlight.description}
+                      </p>
+                    </div>
+                  </div>
                 ))}
-              </Grid>
+              </div>
             </Grid>
           </Grid>
 

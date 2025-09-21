@@ -1,7 +1,31 @@
 import { Card, CardContent, Chip } from "@mui/material";
 import { Box, Container, Typography, Grid } from "@mui/material";
+import { keyframes } from "@mui/material/styles";
 
 const Theme32Timeline = () => {
+  // Define keyframes for animations
+  const fadeInUp = keyframes`
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  `;
+
+  const slideInRight = keyframes`
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  `;
+
   const milestones = [
     {
       year: "1955",
@@ -82,7 +106,7 @@ const Theme32Timeline = () => {
             sx={{
               textAlign: "center",
               mb: 8,
-              animation: "fadeInUp 0.8s ease-out",
+              animation: `${fadeInUp} 0.8s ease-out`,
             }}
           >
             <Typography
@@ -127,108 +151,116 @@ const Theme32Timeline = () => {
               }}
             />
 
-            {/* Timeline Items */}
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 4 }}>
+            {/* Timeline Items (responsive grid) */}
+            <Grid container spacing={4}>
               {milestones.map((milestone, index) => (
-                <Box
+                <Grid
+                  item
                   key={index}
-                  sx={{
-                    position: "relative",
-                    pl: 8,
-                    animation: "slideInRight 0.8s ease-out forwards",
-                    animationDelay: `${index * 0.1}s`,
-                    opacity: 0,
-                  }}
+                  xs={12}
+                  sm={6}
+                  md={4}
+                  sx={{ position: "relative" }}
                 >
-                  {/* Timeline Dot */}
                   <Box
                     sx={{
-                      position: "absolute",
-                      left: 24,
-                      top: 16,
-                      width: 14,
-                      height: 14,
-                      borderRadius: "50%",
-                      bgcolor: `${milestone.color}.main`,
-                      border: 2,
-                      borderColor: "background.paper",
-                      boxShadow: 2,
-                    }}
-                  />
-
-                  <Card
-                    sx={{
-                      ml: 4,
-                      transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
-                      "&:hover": {
-                        transform: "translateY(-8px)",
-                        boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)",
-                      },
+                      position: "relative",
+                      pl: 8,
+                      animation: `${slideInRight} 0.8s ease-out forwards`,
+                      animationDelay: `${index * 0.1}s`,
+                      opacity: 0,
                     }}
                   >
-                    <CardContent sx={{ p: 3 }}>
-                      <Box
-                        sx={{
-                          display: "flex",
-                          flexDirection: { xs: "column", sm: "row" },
-                          alignItems: { sm: "center" },
-                          justifyContent: "space-between",
-                          mb: 2,
-                          gap: 1,
-                        }}
-                      >
+                    {/* Timeline Dot (kept for visual continuity) */}
+                    <Box
+                      sx={{
+                        position: "absolute",
+                        left: 24,
+                        top: 16,
+                        width: 14,
+                        height: 14,
+                        borderRadius: "50%",
+                        bgcolor: `${milestone.color}.main`,
+                        border: 2,
+                        borderColor: "background.paper",
+                        boxShadow: 2,
+                      }}
+                    />
+
+                    <Card
+                      sx={{
+                        ml: 4,
+                        transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+                        "&:hover": {
+                          transform: "translateY(-8px)",
+                          boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)",
+                        },
+                      }}
+                    >
+                      <CardContent sx={{ p: 3 }}>
                         <Box
                           sx={{
                             display: "flex",
-                            alignItems: "center",
-                            gap: 1.5,
+                            flexDirection: { xs: "column", sm: "row" },
+                            alignItems: { sm: "center" },
+                            justifyContent: "space-between",
+                            mb: 2,
+                            gap: 1,
                           }}
                         >
-                          <Typography
-                            variant="h4"
+                          <Box
                             sx={{
-                              fontWeight: "bold",
-                              fontFamily: "Playfair Display, serif",
-                              color: "primary.main",
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 1.5,
                             }}
                           >
-                            {milestone.year}
-                          </Typography>
-                          <Chip
-                            label={milestone.category}
-                            variant="outlined"
-                            size="small"
-                            color={milestone.color}
-                          />
+                            <Typography
+                              variant="h4"
+                              sx={{
+                                fontWeight: "bold",
+                                fontFamily: "Playfair Display, serif",
+                                color: "primary.main",
+                              }}
+                            >
+                              {milestone.year}
+                            </Typography>
+                            <Chip
+                              label={milestone.category}
+                              variant="outlined"
+                              size="small"
+                              color={milestone.color}
+                            />
+                          </Box>
                         </Box>
-                      </Box>
 
-                      <Typography
-                        variant="h6"
-                        sx={{
-                          fontWeight: "bold",
-                          fontFamily: "Playfair Display, serif",
-                          color: "text.primary",
-                          mb: 1.5,
-                        }}
-                      >
-                        {milestone.title}
-                      </Typography>
+                        <Typography
+                          variant="h6"
+                          sx={{
+                            fontWeight: "bold",
+                            fontFamily: "Playfair Display, serif",
+                            color: "text.primary",
+                            mb: 1.5,
+                          }}
+                        >
+                          {milestone.title}
+                        </Typography>
 
-                      <Typography
-                        variant="body1"
-                        sx={{
-                          color: "text.secondary",
-                          lineHeight: 1.6,
-                        }}
-                      >
-                        {milestone.description}
-                      </Typography>
-                    </CardContent>
-                  </Card>
-                </Box>
+                        <Typography
+                          variant="body1"
+                          sx={{
+                            color: "text.secondary",
+                            lineHeight: 1.6,
+                          }}
+                        >
+                          {milestone.description}
+                        </Typography>
+                      </CardContent>
+                    </Card>
+                  </Box>
+                </Grid>
               ))}
-            </Box>
+            </Grid>
           </Box>
 
           {/* Call to Action */}
